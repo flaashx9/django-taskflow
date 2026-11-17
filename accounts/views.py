@@ -3,7 +3,7 @@ from .forms import RegisterForm, LoginForm
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-
+from django.contrib import messages
 
 def signup_view(request):
     if request.method == "POST":
@@ -18,7 +18,13 @@ def signup_view(request):
                 email=email,
                 password=password
             )
+
+            if not user:
+                messages.error(request, "Something went wrong, please try again later")
+
             login(request, user)
+            messages.success(request, f"Welcome {request.user.username}!")
+
             return redirect('task')
     else:
         form = RegisterForm()
@@ -41,9 +47,11 @@ def login_view(request):
 
             if user is not None:
                 login(request, user)
+                messages.success(request, f"Welcome back, {request.user.username}!")
+
                 return redirect('task')
             else:
-                form.add_error(None, "Invalid username or password.")
+                messages.error(request, "Invalid credentials")
     else:
         form = LoginForm()
     
@@ -56,6 +64,8 @@ def login_view(request):
 def logout_view(request):
     if request.method == "POST":
         logout(request)
+        messages.success(request, "Logged out successfully.")
+
         return redirect("login")
 
     return redirect("task")

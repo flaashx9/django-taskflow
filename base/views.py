@@ -3,7 +3,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from .models import Task
 from .forms import TaskForm
 from django.contrib.auth.decorators import login_required
-
+from django.contrib import messages
 
 @login_required
 def task_view(request):
@@ -32,7 +32,8 @@ def create_task_view(request):
             task = form.save(commit=False)
             task.user = request.user
             task.save()
-            
+            messages.success(request, "Task created successfully!")
+
             return redirect('task')
 
     else:
@@ -49,6 +50,8 @@ def delete_task_view(request, task_id):
 
     if request.method == 'POST':
         task.delete()
+        messages.success(request, "Task Deleted Successfully!")
+
         return redirect('task')
 
     return render(request, 'base/delete-task.html', {
@@ -65,6 +68,8 @@ def edit_task_view(request, task_id):
 
         if form.is_valid():
             form.save()
+            messages.success(request, "Task Updated Successfully!")
+
             return redirect('task')
 
     else:
