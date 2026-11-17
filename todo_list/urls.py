@@ -8,7 +8,7 @@ from base.views import (task_view, specific_task_view,
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
-    path('task/', task_view, name='task'),
+    path('', task_view, name='task'),
     path('task/<int:task_id>', specific_task_view, name='task'),
     path('create_task/', create_task_view, name="create_task"),
     path('delete_task/<int:task_id>', delete_task_view, name='delete_task'),

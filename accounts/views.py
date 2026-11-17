@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from .forms import RegisterForm, LoginForm
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+
 
 def signup_view(request):
     if request.method == "POST":
@@ -50,6 +52,7 @@ def login_view(request):
     })
 
 
+@login_required
 def logout_view(request):
     if request.method == "POST":
         logout(request)

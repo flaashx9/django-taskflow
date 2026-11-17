@@ -2,30 +2,37 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Task
 from .forms import TaskForm
+from django.contrib.auth.decorators import login_required
 
 
+@login_required
 def task_view(request):
-    tasks = Task.objects.all().order_by('-created_at')
+    tasks = Task.objects.filter(user=request.user)
 
     return render(request, 'base/tasks.html', {
         'task_list': tasks,
     })
 
 
+@login_required
 def specific_task_view(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
+    task = get_object_or_404(Task, id=task_id, user=request.user)
 
     return render(request, 'base/task-detail.html', {
         'task': task
     })
 
 
+@login_required
 def create_task_view(request):
     if request.method == 'POST':
         form = TaskForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            task = form.save(commit=False)
+            task.user = request.user
+            task.save()
+            
             return redirect('task')
 
     else:
@@ -36,8 +43,9 @@ def create_task_view(request):
     })
 
 
+@login_required
 def delete_task_view(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
+    task = get_object_or_404(Task, id=task_id, user=request.user)
 
     if request.method == 'POST':
         task.delete()
@@ -48,8 +56,9 @@ def delete_task_view(request, task_id):
     })
 
 
+@login_required
 def edit_task_view(request, task_id):
-    task = get_object_or_404(Task, id=task_id)
+    task = get_object_or_404(Task, id=task_id, user=request.user)
 
     if request.method == 'POST':
         form = TaskForm(request.POST, instance=task)
