@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Task | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[85vh] flex items-center justify-center px-4 py-10">
+
+    <div class="bg-white w-full max-w-lg p-8 sm:p-10 rounded-2xl shadow-lg border border-gray-100">
+
+        <!-- Heading -->
+        <div class="mb-8">
+            <div class="text-3xl mb-3">📝</div>
+            <h1 class="text-3xl font-bold text-gray-800">
+                Add New Task
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Write down something you want to accomplish.
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form method="POST" class="space-y-5">
+            {% csrf_token %}
+
+            <div class="text-gray-700 space-y-4
+                        [&_p]:flex [&_p]:flex-col [&_p]:gap-2
+                        [&_label]:font-medium [&_label]:text-sm
+                        [&_input]:w-full [&_input]:px-4 [&_input]:py-3
+                        [&_input]:border [&_input]:border-gray-200
+                        [&_input]:rounded-xl [&_input]:outline-none
+                        [&_input]:focus:border-amber-400
+                        [&_input]:focus:ring-2 [&_input]:focus:ring-amber-100
+                        [&_textarea]:w-full [&_textarea]:px-4
+                        [&_textarea]:py-3 [&_textarea]:border
+                        [&_textarea]:border-gray-200
+                        [&_textarea]:rounded-xl [&_textarea]:outline-none
+                        [&_textarea]:focus:border-amber-400
+                        [&_textarea]:focus:ring-2 [&_textarea]:focus:ring-amber-100
+                        [&_select]:w-full [&_select]:px-4
+                        [&_select]:py-3 [&_select]:border
+                        [&_select]:border-gray-200 [&_select]:rounded-xl">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition duration-200">
+                + Create Task
+            </button>
+
+        </form>
+
+        <!-- Back Link -->
+        <div class="text-center mt-6">
+            <a href="{% url 'task' %}"
+               class="text-sm text-gray-500 hover:text-amber-600 transition">
+                ← Back to Tasks
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

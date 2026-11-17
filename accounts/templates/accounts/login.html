@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[85vh] flex items-center justify-center px-4 py-10">
+
+    <div class="bg-white w-full max-w-md p-8 sm:p-10 rounded-2xl shadow-lg border border-gray-100">
+
+        <!-- Heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">
+                Welcome Back!
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Login to continue managing your tasks.
+            </p>
+        </div>
+
+        <!-- Login Form -->
+        <form method="POST" class="space-y-5">
+            {% csrf_token %}
+
+            <div class="text-gray-700 space-y-4
+                        [&_p]:flex [&_p]:flex-col [&_p]:gap-2
+                        [&_label]:font-medium [&_label]:text-sm
+                        [&_input]:w-full [&_input]:px-4 [&_input]:py-3
+                        [&_input]:border [&_input]:border-gray-200
+                        [&_input]:rounded-xl [&_input]:outline-none
+                        [&_input]:focus:border-amber-400
+                        [&_input]:focus:ring-2 [&_input]:focus:ring-amber-100">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition duration-200">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Signup Link -->
+        <p class="text-center text-gray-500 text-sm mt-7">
+            Don't have an account?
+            <a href="{% url 'signup' %}"
+               class="text-amber-600 font-semibold hover:text-amber-700">
+                Sign up
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock content %}

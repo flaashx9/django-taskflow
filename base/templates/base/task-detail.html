@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Task Details | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[85vh] flex items-center justify-center px-4 py-10">
+
+    <div class="bg-[#FFF1A8] w-full max-w-xl p-8 sm:p-10 shadow-lg relative">
+
+        <!-- Pin Decoration -->
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-amber-500 shadow-md"></div>
+
+        <!-- Heading -->
+        <div class="mb-8 mt-3">
+            <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+                Task Details
+            </span>
+
+            <h1 class="text-3xl font-bold text-gray-800 mt-3">
+                {{ task.title }}
+            </h1>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-7">
+            <h3 class="text-sm font-bold text-gray-600 mb-2 uppercase tracking-wide">
+                Description
+            </h3>
+            <p class="text-gray-800 leading-relaxed whitespace-pre-wrap">
+                {{ task.description|default:"No description provided." }}
+            </p>
+        </div>
+
+        <!-- Created Date -->
+        <div class="mb-6">
+            <h3 class="text-sm font-bold text-gray-600 mb-2 uppercase tracking-wide">
+                Created At
+            </h3>
+            <p class="text-gray-800">
+                {{ task.created_at|date:"M d, Y - h:i A" }}
+            </p>
+        </div>
+
+        <!-- Completion Status -->
+        <div class="mb-8">
+            <h3 class="text-sm font-bold text-gray-600 mb-2 uppercase tracking-wide">
+                Status
+            </h3>
+
+            {% if task.complete %}
+                <span class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold">
+                    ✓ Completed
+                </span>
+            {% else %}
+                <span class="inline-block bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-semibold">
+                    ● Pending
+                </span>
+            {% endif %}
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-3 border-t border-amber-300 pt-5">
+
+            <a href="{% url 'edit_task' task.id %}"
+               class="bg-gray-900 text-white px-5 py-2.5 rounded-lg hover:bg-gray-700 transition font-medium">
+                Edit Task
+            </a>
+
+            <a href="{% url 'task' %}"
+               class="bg-white/70 text-gray-800 px-5 py-2.5 rounded-lg hover:bg-white transition font-medium">
+                ← Back to Tasks
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
