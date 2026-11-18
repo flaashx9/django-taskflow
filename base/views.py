@@ -7,10 +7,16 @@ from django.contrib import messages
 
 @login_required
 def task_view(request):
+    search_query = request.GET.get('search', '')
+
     tasks = Task.objects.filter(user=request.user)
+
+    if search_query:
+        tasks = tasks.filter(title__icontains=search_query)
 
     return render(request, 'base/tasks.html', {
         'task_list': tasks,
+        'search_query':search_query,
     })
 
 

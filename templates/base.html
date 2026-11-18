@@ -1,9 +1,13 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}TaskFlow{% endblock %}</title>
+    
+    <link rel="icon" type="image/png"
+      href="{% static 'images/favicon.png' %}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FAF9F6]">
@@ -116,7 +120,7 @@
             <a href="/" class="text-2xl font-bold text-gray-800">
                 Task<span class="text-amber-500">Flow.</span>
             </a>
-
+            
             <!-- Right Section -->
             <div class="flex items-center gap-4">
 
@@ -152,7 +156,7 @@
 
         </div>
     </nav>
-
+    
     <script>
         document.querySelectorAll(".toast-message").forEach(toast => {
 

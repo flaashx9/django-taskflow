@@ -17,6 +17,41 @@
         </a>
     </div>
 
+
+    <!-- Search Task -->
+    <form method="GET" class="flex items-center gap-2 w-full max-w-md my-[7px]">
+
+        <!-- Search Input -->
+        <div class="relative flex-1">
+            <svg
+                class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+            >
+                <circle cx="11" cy="11" r="7" stroke-width="2"/>
+                <path d="m16 16 4 4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search your tasks..."
+                value="{{ search_query }}"
+                class="w-full pl-12 pr-4 py-3 bg-white border border-[#E8E2D8] rounded-xl text-gray-700 placeholder-gray-400 outline-none transition focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20"
+            >
+        </div>
+
+        <!-- Search Button -->
+        <button
+            type="submit"
+            class="px-5 py-3 bg-[#333333] hover:bg-[#444444] text-white font-medium rounded-xl transition duration-200 shadow-sm"
+        >
+            Search
+        </button>
+
+    </form>
+
     <!-- Task Notes -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
