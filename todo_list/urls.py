@@ -13,4 +13,9 @@ urlpatterns = [
     path('create_task/', create_task_view, name="create_task"),
     path('delete_task/<int:task_id>', delete_task_view, name='delete_task'),
     path('edit_task/<int:task_id>', edit_task_view, name='edit_task'),
+
+    path("apis/", include("api.urls"))
+
+
+
 ]
